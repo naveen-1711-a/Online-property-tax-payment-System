@@ -1,0 +1,113 @@
+export const mockProperties = {
+  "PTX-2024-001842": {
+    id: "PTX-2024-001842",
+    owner: "Rajesh Kumar Sharma",
+    address: "42-A, Gandhi Nagar, 3rd Cross",
+    locality: "Coimbatore North",
+    city: "Coimbatore",
+    state: "Tamil Nadu",
+    pincode: "641001",
+    type: "Residential",
+    builtArea: "1,850 sq ft",
+    plotArea: "2,400 sq ft",
+    yearBuilt: 2008,
+    usage: "Self-Occupied",
+    zone: "A",
+    taxYear: "2024–25",
+    annualValue: 420000,
+    taxBreakdown: {
+      propertyTax: 12600,
+      educationCess: 1260,
+      sanitationTax: 840,
+      lightingTax: 630,
+      libraryTax: 210,
+    },
+    dueDate: "2025-03-31",
+    lastPaid: "2023-04-12",
+    status: "DUE",
+    penalty: 0,
+  },
+  "PTX-2024-009371": {
+    id: "PTX-2024-009371",
+    owner: "Meena Subramaniam",
+    address: "Plot 7, Sri Ram Layout, KK Nagar",
+    locality: "Coimbatore South",
+    city: "Coimbatore",
+    state: "Tamil Nadu",
+    pincode: "641045",
+    type: "Commercial",
+    builtArea: "3,200 sq ft",
+    plotArea: "4,000 sq ft",
+    yearBuilt: 2001,
+    usage: "Rented",
+    zone: "B",
+    taxYear: "2024–25",
+    annualValue: 960000,
+    taxBreakdown: {
+      propertyTax: 28800,
+      educationCess: 2880,
+      sanitationTax: 1920,
+      lightingTax: 1440,
+      libraryTax: 480,
+    },
+    dueDate: "2025-03-31",
+    lastPaid: "2024-01-08",
+    status: "OVERDUE",
+    penalty: 2880,
+  },
+  "PTX-2024-003256": {
+    id: "PTX-2024-003256",
+    owner: "Anand Krishnamoorthy",
+    address: "12, Nehru Street, Singanallur",
+    locality: "Singanallur",
+    city: "Coimbatore",
+    state: "Tamil Nadu",
+    pincode: "641005",
+    type: "Residential",
+    builtArea: "1,200 sq ft",
+    plotArea: "1,600 sq ft",
+    yearBuilt: 2015,
+    usage: "Self-Occupied",
+    zone: "C",
+    taxYear: "2024–25",
+    annualValue: 180000,
+    taxBreakdown: {
+      propertyTax: 5400,
+      educationCess: 540,
+      sanitationTax: 360,
+      lightingTax: 270,
+      libraryTax: 90,
+    },
+    dueDate: "2025-03-31",
+    lastPaid: "2024-04-02",
+    status: "PAID",
+    penalty: 0,
+  },
+};
+
+export const getPropertyByPID = (pid) => mockProperties[pid.toUpperCase()] || null;
+
+export const mockTransactions = [
+  {
+    id: "TXN-20240402-7731",
+    pid: "PTX-2024-003256",
+    date: "2024-04-02",
+    amount: 6660,
+    method: "UPI",
+    status: "Success",
+  },
+  {
+    id: "TXN-20230412-4418",
+    pid: "PTX-2024-001842",
+    date: "2023-04-12",
+    amount: 15540,
+    method: "Net Banking",
+    status: "Success",
+  },
+];
+
+export const formatCurrency = (amount) =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
+
+export const formatDate = (dateStr) =>
+  new Date(dateStr).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
